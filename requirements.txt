@@ -1,0 +1,6 @@
+pyspark==4.3.0
+psycopg[binary]==3.3.10
+sqlglot==30.40.0
+mcp==2.3.0
+anthropic==2.20.0
+pytest==9.1.1

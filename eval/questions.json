@@ -1,0 +1,54 @@
+[
+  {
+    "question": "Which product sold the most?",
+    "sql": "SELECT p.name FROM sales s JOIN products p USING (product_id) GROUP BY p.name ORDER BY SUM(s.quantity) DESC LIMIT 1"
+  },
+  {
+    "question": "What is the total revenue?",
+    "sql": "SELECT SUM(amount) FROM sales"
+  },
+  {
+    "question": "Which city has the highest revenue?",
+    "sql": "SELECT c.city FROM sales s JOIN customers c USING (customer_id) GROUP BY c.city ORDER BY SUM(s.amount) DESC LIMIT 1"
+  },
+  {
+    "question": "Show revenue by month",
+    "sql": "SELECT SUM(amount) FROM sales GROUP BY date_trunc('month', order_date)"
+  },
+  {
+    "question": "How many orders are there?",
+    "sql": "SELECT COUNT(*) FROM sales"
+  },
+  {
+    "question": "How many customers bought something?",
+    "sql": "SELECT COUNT(DISTINCT customer_id) FROM sales"
+  },
+  {
+    "question": "What is the revenue for each category?",
+    "sql": "SELECT p.category, SUM(s.amount) FROM sales s JOIN products p USING (product_id) GROUP BY p.category"
+  },
+  {
+    "question": "What is the average order value?",
+    "sql": "SELECT ROUND(AVG(amount), 2) FROM sales"
+  },
+  {
+    "question": "How many units were sold in total?",
+    "sql": "SELECT SUM(quantity) FROM sales",
+    "new": true
+  },
+  {
+    "question": "What was the revenue in March 2025?",
+    "sql": "SELECT SUM(amount) FROM sales WHERE order_date >= '2025-03-01' AND order_date < '2025-04-01'",
+    "new": true
+  },
+  {
+    "question": "Which product has the highest unit price?",
+    "sql": "SELECT name FROM products ORDER BY unit_price DESC LIMIT 1",
+    "new": true
+  },
+  {
+    "question": "How many orders came from Chennai?",
+    "sql": "SELECT COUNT(*) FROM sales s JOIN customers c USING (customer_id) WHERE c.city = 'Chennai'",
+    "new": true
+  }
+]

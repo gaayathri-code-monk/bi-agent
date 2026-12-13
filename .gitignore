@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.env
+.venv/
+out/
+data/sales_raw.csv
+run_log.txt
+eval_log.txt

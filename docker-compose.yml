@@ -1,0 +1,7 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres   # local demo only
+      POSTGRES_DB: bi
+    ports: ["127.0.0.1:${BI_PG_PORT:-5432}:5432"]
